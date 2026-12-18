@@ -247,87 +247,6 @@
     }
 
     /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--bg-frosted);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      min-height: calc(68px * var(--ui-scale));
-      height: auto;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      padding: max(10px, env(safe-area-inset-top, 10px)) max(20px, env(safe-area-inset-right, 20px)) 10px max(20px, env(safe-area-inset-left, 20px));
-      gap: calc(14px * var(--ui-scale));
-      overflow-x: clip;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: calc(12px * var(--ui-scale));
-      text-decoration: none;
-      color: inherit;
-      min-width: 0;
-      flex: 0 1 auto;
-      overflow: hidden;
-    }
-
-    .brand-title-full {
-      display: inline;
-    }
-
-    .brand-title-short {
-      display: none;
-    }
-
-    .brand-logo {
-      width: calc(40px * var(--ui-scale));
-      height: calc(40px * var(--ui-scale));
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--primary) 0%, #153b23 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: calc(20px * var(--ui-scale));
-      box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-width: 0;
-      padding-top: 1px;
-    }
-
-    .brand-text h1 {
-      font-size: calc(17px * var(--text-scale));
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin: 0;
-      word-break: normal;
-      overflow-wrap: break-word;
-    }
-
-    .brand-text p {
-      font-size: calc(11px * var(--text-scale));
-      font-weight: 500;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 0;
-      line-height: 1.3;
-    }
-
     /* Botanical Details button for guest catalog browsing */
     .btn-card-detail {
       font-size: calc(12px * var(--text-scale));
@@ -352,18 +271,10 @@
     /* Guest Access Protections: Staging Drawer is exclusively for Nature Advisors */
     #reportDrawerBtn.hidden,
     body:not(.advisor-authenticated) #reportDrawerBtn,
-    body:not(.advisor-authenticated) #stagingDrawer,
-    body:not(.advisor-authenticated) #drawerOverlay {
+    body:not(.advisor-authenticated) #stagingDrawer {
       display: none !important;
     }
 
-
-    .header-actions {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
 
     /* Buttons */
     .btn {
@@ -1027,58 +938,6 @@
     }
 
     /* Staging Drawer */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(3px);
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .drawer-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .staging-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      max-width: var(--drawer-width);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-lg);
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      border-left: 1px solid var(--border-subtle);
-    }
-    .staging-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-frosted);
-    }
-
-    .drawer-header h2 {
-      font-size: 16px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .drawer-body {
       flex: 1;
       overflow-y: auto;
@@ -1257,70 +1116,6 @@
     
     
     /* Catalog Mode Switcher (Native vs Invasive) */
-    .catalog-mode-switcher {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-full);
-      padding: 3px;
-      gap: 3px;
-      box-shadow: var(--shadow-sm);
-    }
-    .catalog-mode-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      transition: all var(--transition-fast);
-      font-family: inherit;
-    }
-    .catalog-mode-btn:hover {
-      color: var(--text-main);
-      background: var(--bg-base);
-    }
-    .catalog-mode-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-    }
-    .catalog-mode-btn.active.is-invasive {
-      background: #b91c1c;
-      color: #ffffff;
-    }
-
-    /* Mobile Catalog Bar */
-    .mobile-catalog-bar {
-      display: none;
-      width: 100%;
-      margin-bottom: 12px;
-    }
-    .catalog-mode-switcher.mobile-switcher {
-      width: 100%;
-      display: flex;
-      padding: 4px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-full);
-      box-shadow: var(--shadow-sm);
-    }
-    .catalog-mode-switcher.mobile-switcher .catalog-mode-btn {
-      flex: 1;
-      justify-content: center;
-      padding: 9px 12px;
-      font-size: 13px;
-      min-height: 42px;
-    }
-
     /* Invasive Plant Card Specifics */
     .invasive-card {
       border-color: rgba(220, 38, 38, 0.35) !important;
@@ -2960,161 +2755,6 @@
     }
 
     @media (max-width: 768px) {
-      .header-actions .catalog-mode-switcher {
-        display: none !important;
-      }
-      .mobile-catalog-bar {
-        display: flex !important;
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 8px;
-      }
-      .catalog-mode-switcher.mobile-switcher {
-        width: 100%;
-        box-sizing: border-box;
-      }
-      .catalog-mode-switcher.mobile-switcher .catalog-mode-btn {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 6px;
-        font-size: calc(12px * var(--text-scale));
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        justify-content: center;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-      header {
-        width: 100%;
-        max-width: 100%;
-        min-height: calc(56px * var(--ui-scale));
-        height: auto;
-        padding: max(8px, env(safe-area-inset-top, 8px)) max(10px, env(safe-area-inset-right, 10px)) 8px max(10px, env(safe-area-inset-left, 10px));
-        gap: calc(6px * var(--ui-scale));
-        box-sizing: border-box;
-        overflow-x: clip;
-      }
-      .header-brand {
-        flex: 1 1 auto;
-        min-width: 0;
-        overflow: hidden;
-        gap: calc(8px * var(--ui-scale));
-      }
-      .brand-logo {
-        width: calc(30px * var(--ui-scale));
-        height: calc(30px * var(--ui-scale));
-        min-width: calc(30px * var(--ui-scale));
-        font-size: calc(16px * var(--ui-scale));
-        border-radius: var(--radius-sm);
-        flex-shrink: 0;
-      }
-      .brand-text {
-        min-width: 0;
-        overflow: hidden;
-        flex: 1 1 auto;
-      }
-      .brand-title-full {
-        display: none !important;
-      }
-      .brand-title-short {
-        display: inline !important;
-      }
-      .brand-text h1 {
-        font-size: calc(15px * var(--text-scale));
-        line-height: 1.2;
-        margin: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .brand-text p {
-        display: none !important;
-      }
-
-      /* Mobile Header Toolbar Actions */
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: calc(4px * var(--ui-scale));
-        flex-shrink: 0;
-        margin-left: auto;
-      }
-
-      /* Unified compact touch buttons for mobile header */
-      .header-actions .btn-icon,
-      .header-actions #themeToggleBtn,
-      .header-actions #textSizeToggleBtn,
-      .header-actions #syncModalBtn,
-      .header-actions #headerSignInBtn,
-      .header-actions #userProfileBtn {
-        width: calc(34px * var(--ui-scale)) !important;
-        height: calc(34px * var(--ui-scale)) !important;
-        min-width: calc(34px * var(--ui-scale)) !important;
-        min-height: calc(34px * var(--ui-scale)) !important;
-        padding: 0 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-shrink: 0 !important;
-        border-radius: var(--radius-md) !important;
-        box-sizing: border-box !important;
-      }
-
-      .header-actions #themeToggleBtn svg,
-      .header-actions #syncModalBtn svg,
-      .header-actions #headerSignInBtn svg {
-        width: 16px !important;
-        height: 16px !important;
-      }
-
-      /* Hide text labels on mobile header buttons */
-      .btn-text-long,
-      .btn-text-short,
-      .user-profile-name,
-      .header-actions #userProfileBtn .role-badge,
-      .header-actions #userProfileBtn .profile-header-role-badge {
-        display: none !important;
-      }
-
-      /* Moniker avatar circle inside profile button on mobile */
-      .header-actions #userProfileBtn img,
-      .header-actions #userProfileBtn .user-avatar-initials {
-        width: calc(26px * var(--ui-scale)) !important;
-        height: calc(26px * var(--ui-scale)) !important;
-        font-size: calc(11px * var(--ui-scale)) !important;
-      }
-
-      /* Report Drawer button on mobile */
-      .header-actions #reportDrawerBtn {
-        height: calc(34px * var(--ui-scale)) !important;
-        min-height: calc(34px * var(--ui-scale)) !important;
-        min-width: calc(34px * var(--ui-scale)) !important;
-        padding: 0 calc(8px * var(--ui-scale)) !important;
-        display: inline-flex;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 4px !important;
-        flex-shrink: 0 !important;
-        border-radius: var(--radius-md) !important;
-        box-sizing: border-box !important;
-      }
-
-      .header-actions #reportDrawerBtn svg {
-        width: 16px !important;
-        height: 16px !important;
-      }
-
-      .header-actions #reportDrawerBtn .badge-count {
-        font-size: calc(10px * var(--text-scale)) !important;
-        padding: 1px 5px !important;
-        min-width: 16px !important;
-        height: 16px !important;
-        line-height: 14px !important;
-      }
-
       /* Prevent mobile Safari auto-zoom on input focus while respecting text-scale */
       input, textarea, select {
         font-size: max(16px, calc(14px * var(--text-scale))) !important;
@@ -3203,48 +2843,6 @@
       }
     }
 
-    /* Small Mobile & Ultra-Compact Viewports (<= 360px) */
-    @media (max-width: 360px) {
-      header {
-        padding-left: max(6px, env(safe-area-inset-left, 6px)) !important;
-        padding-right: max(6px, env(safe-area-inset-right, 6px)) !important;
-        gap: 4px !important;
-      }
-      .header-brand {
-        gap: 6px !important;
-      }
-      .brand-logo {
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        font-size: 15px !important;
-      }
-      .brand-text h1 {
-        font-size: calc(13px * var(--text-scale)) !important;
-      }
-      .header-actions {
-        gap: 3px !important;
-      }
-      .header-actions .btn-icon,
-      .header-actions #themeToggleBtn,
-      .header-actions #textSizeToggleBtn,
-      .header-actions #headerSignInBtn,
-      .header-actions #userProfileBtn {
-        width: 31px !important;
-        height: 31px !important;
-        min-width: 31px !important;
-        min-height: 31px !important;
-      }
-      .header-actions #reportDrawerBtn {
-        height: 31px !important;
-        min-height: 31px !important;
-        padding: 0 5px !important;
-      }
-      /* On ultra-narrow screens (<= 360px), hide sync button from top toolbar (accessible via Advisor Profile) */
-      #syncModalBtn {
-        display: none !important;
-      }
-    }
     #adminConsole[hidden], #workspaceToggle[hidden], #archivedPlantsFilter[hidden],
     #catalogGroupFilters[hidden], #managePlantImages[hidden] { display: none !important; }
     body.admin-workspace .app-layout,
@@ -3323,61 +2921,6 @@
     .catalog-image-row img { width: 58px; height: 58px; object-fit: cover; border-radius: var(--radius-sm); }
     .catalog-image-fields { display: grid; gap: 6px; }
     .catalog-image-fields label { display: grid; gap: 3px; }
-    body > header { border-bottom: 1px solid var(--border-subtle); box-shadow: none; }
-    .brand-text h1 { font-size: calc(16px * var(--text-scale)); }
-    .site-settings { position: relative; }
-    .site-settings > summary { list-style: none; cursor: pointer; }
-    .site-settings > summary::-webkit-details-marker { display: none; }
-    .site-settings-menu {
-      position: fixed; top: 67px; right: 14px; z-index: 1100; display: grid; gap: 4px;
-      padding: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-lg); border-radius: var(--radius-md);
-    }
-    .site-settings-menu .btn { display: flex !important; justify-content: flex-start; width: 100% !important; }
-    .app-layout { max-width: 1440px; padding: clamp(14px, 3vw, 40px); }
-    .catalog-hero {
-      display: flex; align-items: center; min-height: 170px; padding: clamp(22px, 4vw, 50px);
-      border-radius: var(--radius-lg); background-color: #143526; color: #fff;
-      background-image: linear-gradient(90deg, #143526 20%, rgba(20, 53, 38, .94) 45%, rgba(20, 53, 38, .15)), url('images/plants/liatris_mucronata.jpg');
-      background-position: center, center 43%; background-size: cover;
-    }
-    .catalog-hero h2 { font: 600 clamp(2.05rem, 5vw, 3.55rem)/1.05 var(--font-serif); letter-spacing: -.04em; margin: 0; }
-    .catalog-hero p { margin: 8px 0 0; color: #e4efe6; }
-    .catalog-toolbar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);
-    }
-    .catalog-toolbar .catalog-mode-switcher { display: inline-flex; }
-    .advisor-catalog-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .advisor-catalog-actions .btn { width: auto !important; min-width: 0; height: auto !important; gap: 5px; }
-    .advisor-catalog-actions #reportDrawerBtn .btn-text-long { display: inline !important; }
-    .catalog-search-row { display: flex; align-items: center; gap: 8px; }
-    .catalog-search-row .search-box { flex: 1; }
-    .catalog-search-row .search-input { width: 100%; min-height: 42px; background: var(--bg-surface); }
-    .catalog-search-row #openSidebarBtn { display: inline-flex; min-height: 42px; }
-    .catalog-collections, #catalogGroupFilters {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    }
-    .catalog-collections .quick-toggle-btn { width: auto; min-height: 36px; padding: 6px 11px; border-radius: 999px; gap: 7px; }
-    .catalog-collections .quick-toggle-btn.active { color: var(--primary); border-color: var(--primary-border); background: var(--primary-light); }
-    .catalog-collections[hidden] { display: none; }
-    .controls-bar { padding: 2px 0; border: 0; background: transparent; box-shadow: none; }
-    .controls-bar .controls-actions { width: auto; }
-    .controls-actions .sort-control { width: auto; }
-    .controls-actions .sort-select { max-width: 190px; }
-    .controls-actions #defaultNameDisplaySelect, .controls-actions label[for="defaultNameDisplaySelect"] { display: none; }
-    .plants-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
-    #plantsGrid .native-plant-card { padding: 0; background: var(--bg-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
-    #plantsGrid .native-plant-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-    #plantsGrid .native-plant-card .plant-card-inner { border: none; border-radius: 0; background: var(--bg-surface); backdrop-filter: none; }
-    .native-plant-card .card-media { border-radius: 0; height: auto; aspect-ratio: 1.55; }
-    .native-plant-card .card-body { gap: 9px; padding: 14px; }
-    .native-plant-card .card-common-name { font-family: var(--font-serif); font-weight: 650; }
-    .native-plant-card .card-desc { -webkit-line-clamp: 2; line-clamp: 2; margin: 0; }
-    .native-plant-card .card-chips { gap: 3px 10px; }
-    .native-plant-card .meta-chip { background: none; border: none; padding: 0; color: var(--text-secondary); }
-    .native-plant-card .card-footer { gap: 6px; padding: 9px 12px; }
-    .native-plant-card .btn-copy-desc { margin-left: auto; padding: 8px; }
     dialog#filterSidebar { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(100%, 420px); height: 100dvh;
       max-width: 100%; max-height: 100dvh; border-radius: 0; transform: none; overflow: hidden; }
     dialog#filterSidebar:not([open]) { display: none; }
@@ -3390,11 +2933,6 @@
     #filterSidebar .filter-card { padding: 8px; border: none; box-shadow: none; }
     #filterSidebar .sidebar-mobile-footer { border-top: 1px solid var(--border-subtle); gap: 8px; }
     #filterSidebar .sidebar-mobile-header { border-bottom: 1px solid var(--border-subtle); }
-    #adminConsole .admin-console-surface { display: grid; grid-template-columns: minmax(155px, 190px) minmax(0, 1fr); gap: 20px; }
-    #adminConsole .dialog-tabs { display: flex; flex-direction: column; align-items: stretch; margin: 0; padding: 0; border: 0; }
-    #adminConsole .dialog-tab { justify-content: flex-start; text-align: left; border-radius: var(--radius-md); }
-    #adminConsole .dialog-tab.active { background: var(--primary-light); border-color: var(--primary-border); }
-    #stagingDrawer { width: min(100%, 680px); }
     .report-stage-tabs { display: flex; gap: 4px; padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface); }
     .report-stage-tabs .dialog-tab { flex: 1; justify-content: center; white-space: normal; }
     .report-stage-panel { display: grid; gap: 14px; }
@@ -3413,18 +2951,249 @@
     #gardenPlannerModal .planner-sidebar { box-shadow: none; }
     #gardenPlannerModal .planner-controls-bar > * { max-width: 100%; }
     #gardenPlannerModal #plannerLayerSelect { max-width: min(100%, 220px); }
-    @media (max-width: 760px) {
-      #adminConsole .admin-console-surface { display: block; }
-      #adminConsole .dialog-tabs { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 14px; }
-      #adminConsole .dialog-tab { flex: 0 0 auto; white-space: nowrap; }
-      .catalog-hero { min-height: 132px; background-position: center, 65% center; }
-      .catalog-toolbar .catalog-mode-switcher { max-width: 100%; }
-      .catalog-toolbar .catalog-mode-btn { min-width: 0; }
-      .catalog-collections { flex-wrap: nowrap; overflow: auto; padding: 3px; }
-      .catalog-collections .quick-toggle-btn { white-space: nowrap; flex-shrink: 0; }
-      .catalog-collections #catalogGroupFilters { flex-wrap: nowrap; }
-      .advisor-catalog-actions #reportDrawerBtn .btn-text-short { display: none !important; }
-      #workspaceToggle { font-size: .75rem; padding: 5px 8px; }
+    /* Workspace foundations */
+    :root {
+      --bg-base: #f6f6f0;
+      --text-main: #172f29;
+      --text-secondary: #455b54;
+      --text-muted: #586e65;
+      --border-subtle: #dce2da;
+      --primary: #17604a;
+      --primary-hover: #104c3b;
+      --primary-light: #e2eee6;
+      --primary-border: #b3d0bd;
+      --radius-lg: 18px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+      --space: clamp(16px, 3vw, 44px);
+      --rail: clamp(196px, 17vw, 248px);
+      --bar: 72px;
+    }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #111c1a;
+      --bg-surface: #192925;
+      --bg-surface-elevated: #20342e;
+      --text-main: #edf3ec;
+      --text-secondary: #c0d2c9;
+      --text-muted: #a4b9ae;
+      --border-subtle: #30453d;
+      --primary: #8bd9ae;
+      --primary-light: #223f33;
+      --primary-border: #41654f;
+    }
+    .workspace-header :focus-visible { outline-color: #d6e89a !important; }
+    .workspace-header .site-settings-menu :focus-visible { outline-color: var(--primary) !important; }
+    .workspace-account > details > summary { cursor: pointer; }
+    .workspace-account #userProfileBtn .user-avatar-initials { background: #28664e !important; }
+    .catalog-index .catalog-mode-btn { cursor: pointer; }
+    body[data-theme="dark"] .native-plant-card .btn-add-report:not(.staged) { color: #103328; }
+    body[data-theme="dark"] .btn-primary { background: #266c54; color: white; border-color: #49866c; }
+    button, input, select, textarea { font-family: inherit; }
+    button, summary { touch-action: manipulation; }
+    .btn, .btn-icon { box-shadow: none; }
+    .workspace-header, .workspace-account, .workspace-brand, #advisorNav, .heading-tools, .page-heading,
+    .catalog-search-row, .view-tools, .view-switch, .planner-route { display: flex; align-items: center; gap: 10px; }
+    body .workspace-header {
+      position: sticky; top: 0; z-index: 40; width: 100%; max-width: none; height: auto;
+      min-height: var(--bar); justify-content: space-between; padding: 10px var(--space);
+      background: #123b32; color: #fff; border: 0; box-shadow: none; overflow: visible;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .workspace-brand { font: 600 1.45rem var(--font-serif); letter-spacing: -.04em; white-space: nowrap; }
+    .workspace-brand svg { color: #d6e89a; width: 30px; height: 30px; }
+    #advisorNav button, .view-switch button, .planner-route button {
+      padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: .83rem; font-weight: 650; border: 0; background: transparent; color: inherit; cursor: pointer;
+      border-radius: 9px; min-height: 40px;
+    }
+    #advisorNav { gap: 2px; color: #d3e2d9; }
+    #advisorNav svg, .view-switch svg, .heading-tools svg, .workspace-account svg { width: 17px; height: 17px; }
+    #advisorNav button:hover, .workspace-account > details > summary:hover { background: #245247; }
+    #advisorNav [aria-current="page"] { background: #d6e89a; color: #173e33; }
+    #advisorNav [aria-current="page"]:hover { background: #e1f3ac; }
+    .workspace-account { gap: 7px; }
+    .workspace-account > details > summary, #workspaceToggle, #authContainer .btn {
+      background: transparent; color: white; border: 1px solid #ffffff40; min-height: 40px; font-size: .8rem;
+    }
+    .workspace-account > details > summary { padding: 9px; list-style: none; }
+    .site-settings { position: relative; color: var(--text-main); }
+    .site-settings summary::-webkit-details-marker { display: none; }
+    .site-settings-menu {
+      position: absolute; top: calc(100% + 12px); right: 0; z-index: 100; width: 195px;
+      padding: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg); border-radius: var(--radius-md);
+    }
+    .site-settings-menu .btn { display: flex !important; width: 100%; justify-content: flex-start; border: none; }
+    .admin-workspace #advisorNav, body:not(.advisor-authenticated) :is(#consultationLibrary,#clientContext),
+    .admin-workspace #stagingDrawer, #stagingDrawer:not(.open), body:has(#stagingDrawer.open) .app-layout,
+    .invasive-mode #openAddPlantBtn { display: none !important; }
+    .app-layout, #adminConsole, #stagingDrawer {
+      width: 100%; max-width: 1660px; margin: 0 auto; padding: 28px var(--space) 56px; min-width: 0;
+    }
+    .main-content { gap: 0; }
+    .page-heading, .admin-console-heading { justify-content: space-between; margin-bottom: 25px; flex-wrap: wrap; }
+    .page-heading h1, .admin-console-heading h1, #gardenPlannerTitle {
+      font: 550 clamp(2rem, 3.4vw, 3.1rem)/1.16 var(--font-serif); letter-spacing: -.045em; margin: 0;
+    }
+    #clientContext span { max-width: 24ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .section-label { color: var(--text-secondary); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .catalog-split, #adminConsole .admin-console-surface, .report-columns {
+      display: grid; grid-template-columns: var(--rail) minmax(0,1fr); align-items: start;
+      gap: clamp(20px, 2.7vw, 42px); background: none; padding: 0; border: 0;
+    }
+    .catalog-index, #adminConsole .dialog-tabs, .report-navigation {
+      display: grid; position: sticky; top: calc(var(--bar) + 20px); max-height: calc(100dvh - var(--bar) - 44px);
+      overflow: auto; align-content: start; gap: 6px; border: 0; margin: 0; padding: 3px;
+    }
+    #catalogModeSwitcher, #catalogCollections, #catalogGroupFilters, .report-stage-tabs {
+      display: grid; gap: 4px; border: 0; padding: 0; background: none; border-radius: 0;
+    }
+    #catalogCollections[hidden] { display: none; }
+    #catalogCollections { margin-top: 10px; padding-top: 13px; border-top: 1px solid var(--border-subtle); }
+    .catalog-index button, #adminConsole .dialog-tab, .report-stage-tabs .dialog-tab {
+      font: 600 .85rem/1.45 var(--font-sans); color: var(--text-secondary); justify-content: flex-start;
+      text-align: left; display: flex; align-items: center; gap: 9px; padding: 11px 12px; white-space: normal;
+      border-radius: 10px; width: 100%; border: 0; background: transparent; box-shadow: none; overflow-wrap: anywhere;
+    }
+    .catalog-index button:hover, #adminConsole .dialog-tab:hover, .report-stage-tabs .dialog-tab:hover { background: var(--bg-surface); }
+    .catalog-index button.active, #adminConsole .dialog-tab.active, .report-stage-tabs .dialog-tab.active,
+    #catalogGroupFilters .active, #archivedPlantsFilter.active { color: var(--primary); background: var(--primary-light); font-weight: 750; }
+    #catalogModeSwitcher button { font-weight: 750; }
+    #catalogModeSwitcher button.active { background: var(--text-main); color: var(--bg-surface); }
+    #archivedPlantsCount { margin-left: auto; background: var(--text-secondary); color: var(--bg-surface); }
+    .catalog-search-row .search-box { flex: 1; min-width: 0; }
+    .catalog-search-row .search-input, #openSidebarBtn {
+      height: 48px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-surface);
+    }
+    #openSidebarBtn { display: inline-flex; padding: 0 18px; }
+    .catalog-results, #adminConsole section, .report-columns > * { min-width: 0; }
+    .catalog-results .controls-bar { background: none; padding: 14px 0; box-shadow: none; border: none; gap: 6px; }
+    .catalog-results .controls-actions { width: auto; display: flex; }
+    .controls-actions .sort-control:first-child { display: none; }
+    .controls-actions .sort-control { width: auto; flex-direction: row; align-items: center; }
+    .view-tools .sort-select { background: transparent; font-size: .8rem; max-width: 185px; }
+    .view-switch, .planner-route { gap: 2px; padding: 3px; border-radius: 11px; background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .view-switch button { min-height: 30px; min-width: 34px; padding: 5px; }
+    .view-switch [aria-pressed=true], .planner-route [aria-pressed=true] { color: var(--primary); background: var(--primary-light); }
+    .active-filters-bar { margin-bottom: 14px; }
+    #plantsGrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px),1fr)); gap: 20px; }
+    #plantsGrid .native-plant-card, #plantsGrid .native-plant-card .plant-card-inner {
+      padding: 0; background: var(--bg-surface); border-radius: 16px; border: 0; box-shadow: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    #plantsGrid .native-plant-card { border: 1px solid var(--border-subtle); }
+    #plantsGrid .native-plant-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .native-plant-card .card-media { aspect-ratio: 1.65; height: auto; border-radius: 0; flex-shrink: 0; }
+    .native-plant-card .card-body { padding: 16px; gap: 11px; }
+    .native-plant-card .card-primary-name { font: 600 1.28rem/1.25 var(--font-serif); letter-spacing: -.025em; }
+    .native-plant-card .card-secondary-name { color: var(--text-muted); margin-top: 4px; }
+    .native-plant-card .card-chips { gap: 5px 13px; }
+    .native-plant-card .meta-chip { padding: 0; border: 0; background: transparent; color: var(--text-secondary); }
+    .native-plant-card .card-desc { display: none; }
+    .native-plant-card .card-footer { padding: 10px 14px; gap: 6px; background: none; }
+    .native-plant-card .btn-copy-desc { margin-left: auto; min-width: 34px; min-height: 34px; justify-content: center; }
+    .native-plant-card .btn-card-detail { border: 0; padding-inline: 0; }
+    #plantsGrid.compact-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    #plantsGrid.compact-list .native-plant-card .plant-card-inner { display: grid; grid-template-columns: 106px 1fr auto; align-items: center; }
+    .compact-list .native-plant-card .card-media { width: 100%; height: 100%; aspect-ratio: auto; min-height: 90px; }
+    .compact-list .native-plant-card .card-media img { position: absolute; inset: 0; }
+    .compact-list .native-plant-card .card-body { padding: 12px 16px; gap: 6px; }
+    .compact-list .native-plant-card .card-footer { border: 0; }
+    .compact-list .native-plant-card .card-badges, .compact-list .card-photo-count-badge { display: none; }
+    .compact-list .native-plant-card .card-primary-name { font-size: 1.08rem; }
+    #adminConsole .admin-grid-frame, #adminConsole .admin-field { background: var(--bg-surface); }
+    #adminConsole .admin-plant-grid td { padding: 3px; }
+    #adminConsole .admin-plant-grid td .admin-field { border-color: transparent; background: transparent; }
+    #adminConsole .admin-plant-grid td:focus-within { background: var(--primary-light); }
+    #adminConsole .admin-plant-grid th { font-size: .82rem; padding: 10px; }
+    #adminConsole .admin-plant-grid th .btn { font-size: .75rem; padding: 4px 8px; margin-top: 5px; }
+    #adminRosterList, #adminReportsList, #adminApprovalsList { max-height: none !important; }
+    .report-columns { grid-template-columns: minmax(265px, 30%) minmax(0,1fr); }
+    #stagingDrawer { max-width: 1280px; }
+    #stagingDrawer .drawer-body { padding: 0; overflow: visible; }
+    .report-navigation { gap: 20px; }
+    .report-stage-panel > div, .consultation-switcher-panel {
+      padding: 18px; border: 1px solid var(--border-subtle); border-radius: 15px; background: var(--bg-surface);
+    }
+    #stagingDrawer .drawer-footer { position: sticky; bottom: 0; margin-top: 24px; padding: 14px 0; flex-direction: row; background: var(--bg-base); z-index: 3; }
+    .report-export-options { z-index: 5; }
+    #gardenPlannerModal[open] { width: min(1440px, 96vw); height: 94dvh; max-width: none; max-height: none; }
+    #gardenPlannerTitle { font-size: 1.6rem; }
+    #plannerActiveConsultationName { color: var(--text-muted); font-size: .8rem; }
+    #gardenPlannerModal .planner-modal-header { padding: 16px 22px; }
+    .condition-fields { display: grid; max-width: 780px; gap: 22px; }
+    .more-conditions { padding-block: 14px; border-block: 1px solid var(--border-subtle); }
+    .more-conditions summary { font-weight: 700; cursor: pointer; }
+    .more-conditions[open] summary { margin-bottom: 18px; }
+    #gardenPlannerModal .planner-chip { border-radius: 9px; padding: 10px 12px; }
+    #gardenPlannerModal .planner-content-header { position: static; }
+    #gardenPlannerModal .planner-plant-card { box-shadow: none; }
+    #gardenPlannerModal .planner-controls-bar > * { max-width: 100%; }
+    #gardenPlannerModal #plannerLayerSelect { max-width: min(100%, 220px); }
+    @media (max-width: 1100px) {
+      .workspace-account .user-profile-name, .workspace-account .role-badge { display: none; }
+      #advisorNav button { padding-inline: 9px; }
+      #adminConsole .admin-console-surface { grid-template-columns: minmax(0,1fr); }
+      #adminConsole .dialog-tabs { display: flex; flex-wrap: wrap; position: static; }
+      #adminConsole .dialog-tab { width: auto; flex: none; }
+    }
+    @media (max-width: 950px) {
+      body { --bar: 60px; padding-bottom: calc(75px + env(safe-area-inset-bottom)); }
+      body.admin-workspace { padding-bottom: 0; }
+      #advisorNav {
+        position: fixed; inset: auto 0 0; z-index: 41; justify-content: space-evenly; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);
+      }
+      #advisorNav button { flex-direction: column; padding: 5px; gap: 3px; font-size: .72rem; flex: 1; position: relative; }
+      #advisorNav button:hover { background: var(--primary-light); color: var(--primary); }
+      #stagedBadge { position: absolute; top: 0; right: 10%; }
+      .catalog-split, .report-columns { grid-template-columns: minmax(0,1fr); gap: 15px; }
+      .catalog-index, .report-navigation { position: static; max-height: none; padding: 0; }
+      #catalogModeSwitcher, #catalogCollections, #catalogGroupFilters, .report-stage-tabs {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 3px; margin: 0; border: 0;
+      }
+      #catalogGroupFilters { flex: none; overflow: visible; }
+      .catalog-index button, .report-stage-tabs .dialog-tab { flex: none; width: auto; white-space: nowrap; padding: 9px 12px; }
+      #stagingDrawer .drawer-footer { bottom: calc(63px + env(safe-area-inset-bottom)); }
+      .site-settings-menu { right: auto; left: -50px; }
+      .planner-route { order: 3; width: 100%; }
+      .planner-route button { flex: 1; padding: 7px; }
+    }
+    @media (max-width: 620px) {
+      .workspace-brand { font-size: 1.06rem; gap: 5px; }
+      .workspace-brand svg { width: 22px; }
+      .workspace-account { gap: 4px; }
+      .workspace-header { flex-wrap: wrap; }
+      #headerSignInBtn .btn-text-long { display: none; }
+      #headerSignInBtn .btn-text-short { display: inline !important; }
+      .workspace-brand { flex-shrink: 0; }
+      #clientContext span { max-width: 17ch; }
+      .catalog-index #catalogCollections { scrollbar-width: none; }
+      .catalog-index #catalogCollections::-webkit-scrollbar { display: none; }
+      .workspace-account .btn, #workspaceToggle { font-size: .73rem; padding: 6px 8px; }
+      .workspace-account .site-settings-menu { position: fixed; inset: var(--bar) 12px auto auto; }
+      #workspaceToggle { max-width: 90px; white-space: normal; }
+      #adminConsole, .app-layout, #stagingDrawer { padding: 18px 14px; }
+      .heading-tools, .report-stage-tabs { flex-wrap: wrap; }
+      .catalog-results .controls-bar { padding: 8px 0; }
+      .view-tools { gap: 5px; }
+      .view-tools .sort-select { max-width: 145px; padding: 6px; }
+      .catalog-search-row .search-input { padding-left: 32px; }
+      #openSidebarBtn { padding-inline: 11px; }
+      .view-tools label { display: none; }
+      .results-count { font-size: .78rem; }
+      #plantsGrid.compact-list .native-plant-card .plant-card-inner { grid-template-columns: 85px minmax(0,1fr); }
+      .compact-list .native-plant-card .card-footer { grid-column: 1/-1; padding: 6px 10px; }
+      .compact-list .native-plant-card .card-media { height: 100%; }
+      #adminConsole .dialog-tabs { flex-wrap: nowrap; overflow-x: auto; }
+      #adminConsole .dialog-tab { white-space: nowrap; }
+      #adminConsole .admin-catalog-toolbar > * { max-width: 100%; }
+      #stagingDrawer .drawer-footer .btn { padding: 8px; font-size: .75rem; }
+      #stagingDrawer .drawer-footer .btn svg { display: none; }
+      #gardenPlannerModal[open] { width: 100vw; height: 100dvh; border-radius: 0; }
+      #gardenPlannerModal .planner-modal-header { padding: 10px; }
+      #gardenPlannerTitle { font-size: 1.16rem; }
     }
   </style>
 </head>
@@ -3435,19 +3204,20 @@
   <!-- ARIA Live Region for Screen Reader Announcements (WCAG 4.1.3) -->
   <div id="a11yAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <header>
-    <div class="header-brand">
-      <div class="brand-logo" aria-hidden="true"><i data-lucide="sprout"></i></div>
-      <div class="brand-text">
-        <h1><span class="brand-title-full">Deep Roots Nature Advisors</span><span class="brand-title-short">Deep Roots</span></h1>
-      </div>
-    </div>
-    <div class="header-actions">
+  <header class="workspace-header">
+    <div class="workspace-brand"><i data-lucide="sprout"></i><span>Deep Roots</span></div>
+    <nav id="advisorNav" aria-label="Advisor workspace">
+      <button id="browseCatalog" aria-current="page"><i data-lucide="leaf"></i>Catalog</button>
+      <button id="consultationLibrary"><i data-lucide="folders"></i>Consultations</button>
+      <button id="gardenPlannerHeaderBtn" aria-label="Garden Planner"><i data-lucide="map"></i>Planner</button>
+      <button id="reportDrawerBtn" aria-controls="stagingDrawer" aria-expanded="false"><i data-lucide="clipboard-list"></i>Report<span id="stagedBadge" class="badge-count" style="display:none"></span></button>
+    </nav>
+    <div class="workspace-account">
       <details class="site-settings" id="siteSettings">
         <summary class="btn btn-secondary" title="Display and sync settings" aria-label="Display and sync settings"><i data-lucide="settings"></i></summary>
         <div class="site-settings-menu">
         <button id="themeToggleBtn" class="btn btn-secondary" type="button" title="Toggle Dark/Light Mode"><i data-lucide="moon" id="themeIcon"></i><span>Appearance</span></button>
-        <button id="textSizeToggleBtn" class="btn btn-secondary" type="button" onclick="openTextSizeModal()"><i data-lucide="type"></i><span>Text Size</span></button>
+        <button id="textSizeToggleBtn" class="btn btn-secondary" type="button"><i data-lucide="type"></i><span>Text Size</span></button>
         <button id="syncModalBtn" class="btn btn-secondary" type="button"><i data-lucide="cloud-cog"></i><span>Cloud Sync</span></button>
         </div>
       </details>
@@ -3463,7 +3233,6 @@
 
     </div>
   </header>
-
   <!-- App Layout -->
   <div class="app-layout">
     
@@ -3674,41 +3443,22 @@
     </dialog>
 
     <main class="main-content" id="main-content" tabindex="-1">
-      <div class="catalog-hero">
-        <div>
-          <h2 id="catalogTitle">Plant Catalog</h2>
-          <p>Kansas City native plants and invasive species</p>
+      <div class="page-heading">
+        <h1 id="catalogTitle">Plant Catalog</h1>
+        <div class="heading-tools">
+          <button id="clientContext" class="btn btn-secondary" title="Switch consultation"><i data-lucide="folder-open"></i><span></span><i data-lucide="chevron-down"></i></button>
+          <button id="openAddPlantBtn" class="btn btn-secondary" style="display:none;" title="Contribute a new native plant record">
+            <i data-lucide="plus-circle" style="display:none;"></i>
+            <span>Add Plant</span>
+          </button>
         </div>
       </div>
-      <div class="catalog-toolbar">
+      <div class="catalog-split">
+        <aside class="catalog-index" aria-label="Browse catalog">
         <nav class="catalog-mode-switcher" id="catalogModeSwitcher" aria-label="Plant catalogs">
           <button type="button" class="catalog-mode-btn active" id="catalogNativeBtn" aria-pressed="true">Native Plants</button>
           <button type="button" class="catalog-mode-btn" id="catalogInvasiveBtn" aria-pressed="false">Invasive Species</button>
         </nav>
-        <div class="advisor-catalog-actions">
-          <button id="gardenPlannerHeaderBtn" type="button" class="btn btn-secondary" aria-label="Garden Planner">
-            <i data-lucide="layout-grid"></i>
-            <span class="btn-text-long">Garden Planner</span>
-            <span class="btn-text-short">Planner</span>
-          </button>
-          <button id="reportDrawerBtn" type="button" class="btn btn-primary hidden" aria-label="Report Staging" aria-expanded="false" aria-controls="stagingDrawer" style="display:none;">
-            <i data-lucide="clipboard-list"></i>
-            <span class="btn-text-long">Report Staging</span>
-            <span id="stagedBadge" class="badge-count" style="display:none;">0</span>
-          </button>
-        </div>
-      </div>
-      <div class="catalog-search-row">
-        <div class="search-box">
-          <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
-          <input type="search" id="searchInput" class="search-input" placeholder="Search by common or scientific name…" aria-label="Search plants">
-          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search"><i data-lucide="x"></i></button>
-        </div>
-        <button id="openSidebarBtn" type="button" class="btn btn-filter-toggle" aria-expanded="false" aria-controls="filterSidebar">
-          <i data-lucide="sliders-horizontal"></i><span>Filters</span>
-          <span id="mobileFilterBadge" class="filter-count-badge" style="display:none;">0</span>
-        </button>
-      </div>
       <!-- Quick Toggles -->
       <div class="catalog-collections" id="catalogCollections" role="group" aria-label="Plant collections">
         <button class="quick-toggle-btn active" id="allPlantsFilter" type="button" aria-pressed="true">All Plants</button>
@@ -3724,19 +3474,30 @@
         <div id="catalogGroupFilters" hidden></div>
       </div>
 
-      <!-- Controls Bar -->
+        </aside>
+        <div class="catalog-results">
+
+      <div class="catalog-search-row">
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search by common or scientific name…" aria-label="Search plants">
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search"><i data-lucide="x"></i></button>
+        </div>
+        <button id="openSidebarBtn" type="button" class="btn btn-filter-toggle" aria-expanded="false" aria-controls="filterSidebar">
+          <i data-lucide="sliders-horizontal"></i><span>Filters</span>
+          <span id="mobileFilterBadge" class="filter-count-badge" style="display:none;">0</span>
+        </button>
+      </div>
       <div class="controls-bar">
         <div class="results-and-mobile-filter">
           <div class="results-count" id="resultsCount">
-            Showing <strong>185</strong> Kansas City Native Plants
+            Loading plants…
           </div>
-          <button id="openAddPlantBtn" class="btn btn-secondary" style="font-size:12px;padding:4px 10px;display:none;align-items:center;gap:5px;border-color:var(--primary-border);color:var(--primary);cursor:pointer;" title="Contribute a new native plant record">
-            <i data-lucide="plus-circle" style="width:14px;height:14px;"></i>
-            <span>Add Plant</span>
-          </button>
+
         </div>
 
-        <div class="controls-actions" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="view-tools">
+          <div class="controls-actions">
           <div class="sort-control">
             <label for="defaultNameDisplaySelect">Default Title:</label>
             <select id="defaultNameDisplaySelect" class="sort-select" title="Default name shown first when sorting by criteria other than name" aria-label="Default Title Name Display">
@@ -3758,6 +3519,11 @@
             </select>
           </div>
         </div>
+          <div class="view-switch" role="group" aria-label="Catalog layout">
+            <button id="gridView" aria-label="Card grid" title="Card grid"><i data-lucide="layout-grid"></i></button>
+            <button id="listView" aria-label="Compact list" title="Compact list"><i data-lucide="list"></i></button>
+          </div>
+        </div>
       </div>
 
       <!-- Active Filters Tag Bar -->
@@ -3774,31 +3540,18 @@
         <button id="resetFiltersEmptyBtn" class="btn btn-secondary">Reset All Filters</button>
       </div>
 
+        </div>
+      </div>
     </main>
-
   </div>
 
-  <!-- Staging Drawer & Overlay -->
-  <div class="drawer-overlay" id="drawerOverlay"></div>
-  <aside class="staging-drawer" id="stagingDrawer" aria-labelledby="stagingDrawerTitle">
-    <div class="drawer-header">
-      <h2>
-        <i data-lucide="clipboard-check" style="color:var(--primary);"></i>
-        <span id="stagingDrawerTitle">Report Staging</span>
-      </h2>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button id="closeDrawerBtn" class="btn-icon" aria-label="Close consultation report drawer">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
+  <main class="report-workspace" id="stagingDrawer" aria-labelledby="stagingDrawerTitle" tabindex="-1">
+    <div class="page-heading">
+      <h1 id="stagingDrawerTitle">Consultation report</h1>
+      <button id="closeDrawerBtn" class="btn btn-secondary"><i data-lucide="arrow-left"></i>Browse plants</button>
     </div>
-
-    <div class="report-stage-tabs" role="group" aria-label="Report staging sections">
-      <button type="button" class="dialog-tab active" aria-pressed="true" data-report-stage="plants">Plants</button>
-      <button type="button" class="dialog-tab" aria-pressed="false" data-report-stage="consultation">Consultation</button>
-      <button type="button" class="dialog-tab" aria-pressed="false" data-report-stage="options">Report Options</button>
-    </div>
-    <div class="drawer-body">
+    <div class="report-columns">
+      <div class="report-navigation">
       <!-- Consultation Switcher Panel -->
       <div class="consultation-switcher-panel">
         <div class="consultation-switcher-header">
@@ -3840,6 +3593,14 @@
         </div>
       </div>
 
+
+    <div class="report-stage-tabs" role="group" aria-label="Report staging sections">
+      <button type="button" class="dialog-tab active" aria-pressed="true" data-report-stage="plants">Plants</button>
+      <button type="button" class="dialog-tab" aria-pressed="false" data-report-stage="consultation">Client details</button>
+      <button type="button" class="dialog-tab" aria-pressed="false" data-report-stage="options">Report options</button>
+    </div>
+      </div>
+      <div class="drawer-body">
       <section class="report-stage-panel" data-report-section="plants" aria-label="Selected plants">
       <!-- Staged Plants List -->
       <div>
@@ -3851,7 +3612,7 @@
         </div>
         <div id="stagedList" class="staged-list">
           <div style="text-align:center;padding:30px 10px;color:var(--text-muted);font-size:13px;">
-            No plants added to report yet.<br>Click <strong>+ Add to Report</strong> on any plant card.
+            Choose plants from the catalog or get suggestions in the planner.
           </div>
         </div>
       </div>
@@ -3946,7 +3707,7 @@
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
           <i data-lucide="sliders" style="width:14px;height:14px;color:var(--primary);"></i>
           <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-secondary);">
-            Report Section Toggles
+            Include in report
           </span>
         </div>
         <p style="font-size:11px;color:var(--text-muted);margin:0 0 10px 0;line-height:1.4;">
@@ -3987,6 +3748,7 @@
             
       </section>
     </div>
+    </div>
     <div class="drawer-footer">
       <button id="saveCloudReportBtn" class="btn btn-secondary" style="width:100%;">
         <i data-lucide="cloud"></i>
@@ -4010,7 +3772,7 @@
         </div>
       </details>
     </div>
-  </aside>
+  </main>
 
   <!-- Nature Advisor Sign In Modal -->
   <dialog id="advisorLoginModal" aria-modal="true" aria-labelledby="advisorLoginTitle">
@@ -4350,61 +4112,20 @@
   <!-- Garden Planner Modal -->
   <dialog id="gardenPlannerModal" aria-modal="true" aria-labelledby="gardenPlannerTitle">
     <div class="planner-modal-body">
-      <!-- Modal Header -->
       <div class="planner-modal-header">
-        <div class="planner-header-brand" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;">
-          <div class="planner-header-icon" style="width:2.25rem;height:2.25rem;border-radius:var(--radius-md);background:var(--primary-light);border:1px solid var(--primary-border);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;">
-            <i data-lucide="layout-grid" style="width:1.25rem;height:1.25rem;"></i>
-          </div>
-          <div style="min-width:0;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h3 id="gardenPlannerTitle" style="font-size:1.15rem;font-weight:800;margin:0;color:var(--text-main);letter-spacing:-0.02em;">
-                Garden Planner
-              </h3>
-              <span id="plannerConsultationBadge" class="badge" style="background:var(--primary-light);color:var(--primary);border:1px solid var(--primary-border);font-size:0.75rem;font-weight:700;">
-                <i data-lucide="folder-kanban" style="width:11px;height:11px;vertical-align:-1px;"></i>
-                <span id="plannerActiveConsultationName">Active Consultation</span>
-              </span>
-            </div>
-          </div>
+        <div><h2 id="gardenPlannerTitle">Garden planner</h2>
+          <span id="plannerActiveConsultationName"></span>
         </div>
-        <div class="planner-header-actions" style="display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;">
-          <button type="button" id="plannerOpenDrawerBtn" class="btn btn-secondary btn-sm" title="View Staged Consultation Report" aria-label="View staged consultation report" style="font-size:0.82rem;min-height:2.25rem;gap:5px;">
-            <i data-lucide="clipboard-list" style="width:14px;height:14px;flex-shrink:0;"></i>
-            <span>Report (<span id="plannerStagedCountBadge">0</span>)</span>
-          </button>
-          <button type="button" onclick="document.getElementById('gardenPlannerModal').close()" class="btn-icon" aria-label="Close Garden Planner" style="min-width:2.25rem;min-height:2.25rem;">
-            <i data-lucide="x"></i>
-          </button>
+        <nav class="planner-route" aria-label="Plan by area">
+          <button type="button" id="plannerRestartWizardBtn">Areas &amp; conditions</button>
+          <button type="button" id="plannerWizardProceedBtn">Recommendations</button>
+        </nav>
+        <div class="heading-tools">
+          <button type="button" id="plannerOpenDrawerBtn" class="btn btn-primary">Report (<span id="plannerStagedCountBadge">0</span>)</button>
+          <button type="button" onclick="document.getElementById('gardenPlannerModal').close()" class="btn-icon" aria-label="Close garden planner"><i data-lucide="x"></i></button>
         </div>
       </div>
-
-      <!-- Phase 1: Guided Area Setup Wizard View -->
-      <div id="plannerSetupWizardView" style="display:none;flex-direction:column;flex:1 1 0%;min-height:0;overflow:hidden;background:var(--bg-base);">
-        
-        <!-- Wizard Header Banner -->
-        <div class="planner-wizard-banner" style="padding:14px 20px;border-bottom:1px solid var(--border-subtle);background:var(--bg-surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex-shrink:0;">
-          <div style="min-width:0;flex:1 1 240px;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-              <span class="badge" style="background:var(--primary-light);color:var(--primary);font-size:0.75rem;font-weight:800;border:1px solid var(--primary-border);">
-                Area Setup
-              </span>
-              <span id="plannerWizardAreaCountBadge" class="badge" style="background:var(--bg-surface-elevated);color:var(--text-secondary);font-size:0.75rem;font-weight:700;border:1px solid var(--border-subtle);">
-                3 Areas Configured
-              </span>
-            </div>
-            <h4 style="font-size:1.05rem;font-weight:800;margin:0;color:var(--text-main);letter-spacing:-0.01em;">
-              Set growing conditions by area
-            </h4>
-          </div>
-          <div class="planner-wizard-top-cta" style="display:flex;align-items:center;gap:8px;">
-            <button type="button" id="plannerWizardProceedBtn" class="btn btn-primary" style="font-size:0.85rem;min-height:2.375rem;padding:7px 16px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
-              <span>View Recommendations</span>
-              <i data-lucide="arrow-right" style="width:15px;height:15px;flex-shrink:0;"></i>
-            </button>
-          </div>
-        </div>
-
+      <div id="plannerSetupWizardView" style="display:none;flex-direction:column;flex:1;min-height:0;">
         <!-- Wizard Main Body (Split Left: Area Zones List, Right: Selected Zone Conditions) -->
         <div class="planner-wizard-split" style="display:grid;grid-template-columns:minmax(280px, 340px) minmax(0, 1fr);flex:1 1 0%;min-height:0;overflow:hidden;">
           
@@ -4412,11 +4133,11 @@
           <div class="planner-wizard-zones-pane" style="border-right:1px solid var(--border-subtle);background:var(--bg-surface);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">
-                Property Planting Zones
+                <span id="plannerWizardAreaCountBadge">Garden areas</span>
               </span>
               <button type="button" id="plannerWizardAddAreaBtn" class="btn btn-secondary btn-sm" style="font-size:0.78rem;font-weight:700;min-height:1.875rem;padding:4px 9px;">
                 <i data-lucide="plus" style="width:13px;height:13px;flex-shrink:0;"></i>
-                <span>Add Zone</span>
+                <span>Add area</span>
               </button>
             </div>
             <div id="plannerWizardAreasList" style="display:flex;flex-direction:column;gap:6px;" role="group" aria-label="Garden Areas List">
@@ -4452,7 +4173,6 @@
                 </span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <button type="button" id="plannerRestartWizardBtn" class="btn btn-ghost btn-xs" style="font-size:0.75rem;color:var(--text-muted);display:none;padding:3px 7px;" title="Edit garden areas">↺ Setup</button>
                 <button type="button" id="plannerAddAreaBtn" class="btn btn-secondary btn-sm" style="font-size:0.78rem;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:4px;min-height:1.875rem;padding:3px 9px;" title="Add new planting area" aria-label="Add new garden area">
                   <i data-lucide="plus" style="width:13px;height:13px;flex-shrink:0;"></i>
                   <span>Add Area</span>
@@ -4626,12 +4346,16 @@
 
   <main id="adminConsole" aria-labelledby="adminConsoleTitle" tabindex="-1" hidden>
     <div class="admin-console-heading">
-      <h1 id="adminConsoleTitle">Admin Console</h1>
-      <button id="adminCatalogSyncBtn" class="btn btn-secondary" type="button">Cloud Sync</button>
+      <div><span class="section-label">Admin Console</span><h1 id="adminConsoleTitle">Catalog maintenance</h1></div>
+      <button id="adminCatalogSyncBtn" class="btn btn-secondary" type="button"><i data-lucide="arrow-left-right"></i>Import, export &amp; sync</button>
     </div>
     <div class="admin-console-surface">
       <!-- Tabs -->
       <nav class="dialog-tabs" aria-label="Admin Console sections">
+        <button type="button" class="dialog-tab active" id="adminCatalogTabBtn">
+          <i data-lucide="table-2" style="width:14px;height:14px;"></i>
+          <span>Catalog Maintenance</span>
+        </button>
         <button type="button" class="dialog-tab" id="adminRosterTabBtn">
           <i data-lucide="users" style="width:14px;height:14px;"></i>
           <span>Users</span>
@@ -4647,10 +4371,6 @@
         <button type="button" class="dialog-tab" id="adminApprovalsTabBtn">
           <i data-lucide="inbox" style="width:14px;height:14px;"></i>
           <span>Plant Approvals (<span id="adminApprovalsTabBadge">0</span>)</span>
-        </button>
-        <button type="button" class="dialog-tab active" id="adminCatalogTabBtn">
-          <i data-lucide="table-2" style="width:14px;height:14px;"></i>
-          <span>Catalog Maintenance</span>
         </button>
       </nav>
 
@@ -7863,9 +7583,7 @@
       persistConsultations();
       switchActiveConsultation(newId, true);
 
-      // Open drawer and focus on client name input
-      document.getElementById('stagingDrawer')?.classList.add('open');
-      document.getElementById('drawerOverlay')?.classList.add('open');
+      showReportWorkspace('consultation');
       const nameInput = document.getElementById('clientNameInput');
       if (nameInput) {
         setTimeout(() => {
@@ -7883,6 +7601,7 @@
     // ==================== Invasive Species & Stewardship Management ====================
     function setCatalogMode(mode) {
       state.catalogMode = mode;
+      document.body.classList.toggle('invasive-mode', mode === 'invasive');
       const nativeBtns = [document.getElementById('catalogNativeBtn'), document.getElementById('mobileCatalogNativeBtn')];
       const invBtns = [document.getElementById('catalogInvasiveBtn'), document.getElementById('mobileCatalogInvasiveBtn')];
       const topFilters = document.getElementById('catalogCollections');
@@ -8744,6 +8463,7 @@
     }
 
     function renderConsultationSwitcher() {
+      updateClientContext();
       const select = document.getElementById('consultationSelect');
       if (!select) return;
 
@@ -8861,8 +8581,7 @@
         card.querySelector('.switch-btn').addEventListener('click', () => {
           switchActiveConsultation(c.id);
           document.getElementById('consultationsModal').close();
-          document.getElementById('stagingDrawer')?.classList.add('open');
-          document.getElementById('drawerOverlay')?.classList.add('open');
+          showReportWorkspace();
           showToast(`Switched active consultation to "${clientNameDisplay}".`);
         });
 
@@ -9969,11 +9688,7 @@
           reportDrawerBtn.classList.add('hidden');
           reportDrawerBtn.style.display = 'none';
         }
-        // Ensure staging drawer is closed for guests
-        const drawer = document.getElementById('stagingDrawer');
-        const overlay = document.getElementById('drawerOverlay');
-        if (drawer) drawer.classList.remove('open');
-        if (overlay) overlay.classList.remove('open');
+        closeDrawer(false);
 
         const addPlantBtn = document.getElementById('openAddPlantBtn');
         if (addPlantBtn) addPlantBtn.style.display = 'none';
@@ -9989,6 +9704,7 @@
           openLoginModal();
         });
       }
+      updateClientContext();
       updateAdminWorkspace();
       renderSyncModal();
       if (window.lucide) lucide.createIcons();
@@ -10565,8 +10281,7 @@
       document.getElementById('adminReportDetailModal')?.close();
       setAdminWorkspace(false);
       document.getElementById('consultationsModal')?.close();
-      document.getElementById('stagingDrawer')?.classList.add('open');
-      document.getElementById('drawerOverlay')?.classList.add('open');
+      showReportWorkspace();
 
       showToast(`Loaded "${report.clientName || 'consultation'}" into workspace!`, 'success');
       announceToScreenReader(`Consultation report for ${report.clientName} loaded into staging workspace.`);
@@ -10707,10 +10422,10 @@
       const toggle = document.getElementById('workspaceToggle');
       toggle.hidden = !state.currentUser?.isAdmin;
       toggle.textContent = adminWorkspaceOpen ? 'Advisor View' : 'Admin Console';
-      document.querySelector('.skip-link')?.setAttribute('href', adminWorkspaceOpen ? '#adminConsole' : '#main-content');
+      const advisorTarget = document.getElementById('stagingDrawer').classList.contains('open') ? '#stagingDrawer' : '#main-content';
+      document.querySelector('.skip-link')?.setAttribute('href', adminWorkspaceOpen ? '#adminConsole' : advisorTarget);
       if (adminWorkspaceOpen) {
-        document.getElementById('stagingDrawer')?.classList.remove('open');
-        document.getElementById('drawerOverlay')?.classList.remove('open');
+        closeDrawer(false);
       }
       if (focus) {
         (adminWorkspaceOpen ? consoleView : document.getElementById('main-content')).focus();
@@ -11018,6 +10733,7 @@
       archived.setAttribute('aria-pressed', String(state.catalogCollection === 'archived'));
       document.getElementById('archivedPlantsCount').textContent = state.allPlants.filter(isPlantArchived).length;
       const list = document.getElementById('catalogGroupFilters');
+      const focusedGroup = list.contains(document.activeElement) ? document.activeElement.dataset.groupId : null;
       list.hidden = !catalogGroups.length;
       list.replaceChildren();
       for (const group of catalogGroups) {
@@ -11027,8 +10743,10 @@
         button.classList.toggle('active', state.catalogCollection === group.id);
         button.setAttribute('aria-pressed', String(state.catalogCollection === group.id));
         button.textContent = group.name;
+        button.dataset.groupId = group.id;
         button.addEventListener('click', () => selectCatalogCollection(group.id));
         list.append(button);
+        if (focusedGroup === group.id) button.focus({ preventScroll: true });
       }
     }
 
@@ -11280,6 +10998,10 @@
         panel.hidden = key !== tab;
         panel.style.display = key === tab ? 'block' : 'none';
       }
+      document.getElementById('adminConsoleTitle').textContent = {
+        roster: 'Advisors', provision: 'Add advisor', reports: 'Consultation reports',
+        approvals: 'Plant approvals', catalog: 'Catalog maintenance'
+      }[tab];
       if (tab === 'roster') {
         renderAdminRoster(document.getElementById('adminRosterSearchInput').value);
       } else if (tab === 'provision') {
@@ -11480,6 +11202,9 @@
         renderInvasiveGrid();
         return;
       }
+      document.querySelectorAll('#filterSidebar .chip-filter').forEach(chip => {
+        chip.setAttribute('aria-pressed', String(chip.classList.contains('active')));
+      });
       const f = state.filters;
       const search = f.search.toLowerCase().trim();
 
@@ -11648,7 +11373,7 @@
       };
 
       if (state.filters.sweet16) {
-        addTag('⭐ Sweet 16', () => {
+        addTag('Sweet 16', () => {
           state.filters.sweet16 = false;
           document.getElementById('toggleSweet16Btn').classList.remove('active');
           applyFilters();
@@ -11738,13 +11463,17 @@
       const countEl = document.getElementById('resultsCount');
 
       const collection = currentCatalogCollection();
-      countEl.innerHTML = `Showing <strong>${state.filteredPlants.length}</strong> of ${collection.plants.length} ${escapeHtml(collection.title)}`;
+      const count = state.filteredPlants.length;
+      countEl.textContent = count === collection.plants.length
+        ? `${count} ${count === 1 ? 'plant' : 'plants'}` : `${count} of ${collection.plants.length} plants`;
       announceToScreenReader(`Showing ${state.filteredPlants.length} of ${collection.plants.length} ${collection.title}`);
       renderCatalogCollections();
       const mobileFilteredCount = document.getElementById('mobileFilteredCount');
       if (mobileFilteredCount) mobileFilteredCount.textContent = state.filteredPlants.length;
 
       if (state.filteredPlants.length === 0) {
+        empty.querySelector('h3').textContent = state.catalogCollection === 'archived' && !collection.plants.length
+          ? 'No archived plants' : 'No plants match this selection';
         grid.style.display = 'none';
         empty.style.display = 'block';
         return;
@@ -11895,8 +11624,8 @@
                 </span>
               ` : ''}
               ${isPlantArchived(plant) ? '<span class="badge">Archived</span>' : ''}
-              ${isSweet16(plant) ? `<span class="badge-sweet16">⭐ Sweet 16</span>` : ''}
-              ${isKcKeystone(plant) ? `<span class="badge-keystone">🌿 Keystone</span>` : ''}
+              ${isSweet16(plant) ? `<span class="badge-sweet16">Sweet 16</span>` : ''}
+              ${isKcKeystone(plant) ? `<span class="badge-keystone">Keystone</span>` : ''}
             </div>
           </div>
           <div class="card-body">
@@ -12047,7 +11776,7 @@
       if (state.stagedPlants.length === 0) {
         container.innerHTML = `
           <div style="text-align:center;padding:30px 10px;color:var(--text-muted);font-size:13px;">
-            No plants added to report yet.<br>Click <strong>+ Add to Report</strong> on any plant card.
+            Choose plants from the catalog or get suggestions in the planner.
           </div>
         `;
         renderGardenAreasManager();
@@ -17034,11 +16763,46 @@
       }
     }
 
+    function updateClientContext() {
+      const name = state.clientMeta?.name?.trim();
+      document.querySelector('#clientContext span').textContent = name || 'Choose consultation';
+    }
+
+    let catalogScrollPosition = 0;
+
+    function showReportWorkspace(section = 'plants') {
+      if (!state.currentUser) return openLoginModal();
+      if (adminWorkspaceOpen) setAdminWorkspace(false);
+      const report = document.getElementById('stagingDrawer');
+      if (!report.classList.contains('open')) catalogScrollPosition = window.scrollY;
+      report.classList.add('open');
+      document.getElementById('browseCatalog').removeAttribute('aria-current');
+      document.getElementById('reportDrawerBtn').setAttribute('aria-current', 'page');
+      document.getElementById('reportDrawerBtn').setAttribute('aria-expanded', 'true');
+      document.querySelector(`[data-report-stage="${section}"]`).click();
+      document.querySelector('.skip-link')?.setAttribute('href', '#stagingDrawer');
+      report.focus();
+      window.scrollTo(0, 0);
+    }
+
+    function closeDrawer(focus = true) {
+      const report = document.getElementById('stagingDrawer');
+      if (!report.classList.contains('open')) return;
+      report.classList.remove('open');
+      document.getElementById('reportDrawerBtn').removeAttribute('aria-current');
+      document.getElementById('reportDrawerBtn').setAttribute('aria-expanded', 'false');
+      document.getElementById('browseCatalog').setAttribute('aria-current', 'page');
+      document.querySelector('.skip-link')?.setAttribute('href', adminWorkspaceOpen ? '#adminConsole' : '#main-content');
+      if (focus) {
+        document.getElementById('main-content').focus({ preventScroll: true });
+        window.scrollTo(0, catalogScrollPosition);
+      }
+    }
+
     // Setup Event Listeners
     function setupEventListeners() {
       // Theme toggle
       const themeBtn = document.getElementById('themeToggleBtn');
-      const themeIcon = document.getElementById('themeIcon');
       const savedTheme = localStorage.getItem('dr_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.body.setAttribute('data-theme', savedTheme);
       updateThemeIcon(savedTheme);
@@ -17053,7 +16817,8 @@
       });
 
       function updateThemeIcon(t) {
-        themeIcon.setAttribute('data-lucide', t === 'dark' ? 'sun' : 'moon');
+        themeBtn.querySelector('span').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+        document.getElementById('themeIcon')?.setAttribute('data-lucide', t === 'dark' ? 'sun' : 'moon');
         themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
         if (window.lucide) lucide.createIcons();
       }
@@ -17083,30 +16848,27 @@
       });
 
       // Drawer open/close
-      const drawer = document.getElementById('stagingDrawer');
-      const overlay = document.getElementById('drawerOverlay');
-      const reportDrawerBtn = document.getElementById('reportDrawerBtn');
-      const openDrawer = () => {
-        if (!state.currentUser) {
-          showToast("Consultation report staging is reserved for Nature Advisors. Please sign in to access reports.", "warning");
-          openLoginModal();
-          return;
-        }
-        drawer.classList.add('open');
-        overlay.classList.add('open');
-        if (reportDrawerBtn) reportDrawerBtn.setAttribute('aria-expanded', 'true');
-        setTimeout(() => {
-          document.getElementById('closeDrawerBtn')?.focus();
-        }, 50);
+      document.getElementById('browseCatalog').addEventListener('click', () => closeDrawer());
+      document.getElementById('consultationLibrary').addEventListener('click', openConsultationsManagerModal);
+      document.getElementById('clientContext').addEventListener('click', openConsultationsManagerModal);
+      const setCatalogLayout = layout => {
+        const compact = layout === 'list';
+        document.getElementById('plantsGrid').classList.toggle('compact-list', compact);
+        document.getElementById('listView').setAttribute('aria-pressed', String(compact));
+        document.getElementById('gridView').setAttribute('aria-pressed', String(!compact));
       };
-      const closeDrawer = () => {
-        drawer.classList.remove('open');
-        overlay.classList.remove('open');
-        if (reportDrawerBtn) {
-          reportDrawerBtn.setAttribute('aria-expanded', 'false');
-          reportDrawerBtn.focus();
+      setCatalogLayout(localStorage.getItem('dr_catalog_layout'));
+      for (const layout of ['grid', 'list']) {
+        document.getElementById(layout + 'View').addEventListener('click', () => {
+          localStorage.setItem('dr_catalog_layout', layout);
+          setCatalogLayout(layout);
+        });
+      }
+      document.addEventListener('click', event => {
+        for (const menu of document.querySelectorAll('.site-settings[open], .report-export-menu[open]')) {
+          if (!menu.contains(event.target)) menu.open = false;
         }
-      };
+      });
 
       document.querySelectorAll('[data-report-stage]').forEach(button => {
         button.addEventListener('click', () => {
@@ -17125,9 +16887,9 @@
         if (event.target.closest('button')) document.getElementById('reportExportMenu').open = false;
       });
 
-      document.getElementById('reportDrawerBtn')?.addEventListener('click', openDrawer);
+      document.getElementById('reportDrawerBtn')?.addEventListener('click', () => showReportWorkspace());
       document.getElementById('closeDrawerBtn')?.addEventListener('click', closeDrawer);
-      overlay.addEventListener('click', closeDrawer);
+
 
       const filterSidebar = document.getElementById('filterSidebar');
       const openSidebarBtn = document.getElementById('openSidebarBtn');
@@ -17140,7 +16902,7 @@
       document.getElementById('applyFiltersMobileBtn').addEventListener('click', () => filterSidebar.close());
       document.getElementById('resetAllFiltersMobileBtn').addEventListener('click', resetAllFilters);
       window.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !filterSidebar.open && document.getElementById('stagingDrawer').classList.contains('open')) closeDrawer();
+        if (event.key === 'Escape' && !document.querySelector('dialog[open]') && document.getElementById('stagingDrawer').classList.contains('open')) closeDrawer();
       });
 
       const searchInput = document.getElementById('searchInput');
@@ -17199,7 +16961,7 @@
         hdr.addEventListener('click', () => {
           const targetId = hdr.getAttribute('data-target');
           const content = document.getElementById(targetId);
-          const icon = hdr.querySelector('i');
+          const icon = hdr.querySelector('[data-lucide]');
           const isCurrentlyHidden = content.style.display === 'none';
           if (isCurrentlyHidden) {
             content.style.display = 'flex';
@@ -17216,6 +16978,14 @@
 
       // Chip filters
       document.querySelectorAll('.chip-filter').forEach(chip => {
+        chip.setAttribute('role', 'button');
+        chip.tabIndex = 0;
+        chip.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            chip.click();
+          }
+        });
         chip.addEventListener('click', () => {
           const group = chip.getAttribute('data-group');
           const val = chip.getAttribute('data-val');
@@ -17632,6 +17402,8 @@
         input.type = isPw ? 'text' : 'password';
       });
 
+      document.getElementById('clientNameInput').addEventListener('change', updateClientContext);
+
       // Profile Actions
       document.getElementById('openEditSelfBtn')?.addEventListener('click', () => {
         document.getElementById('userProfileModal').close();
@@ -18028,13 +17800,11 @@
       });
       document.getElementById('plannerOpenDrawerBtn')?.addEventListener('click', () => {
         document.getElementById('gardenPlannerModal')?.close();
-        document.getElementById('stagingDrawer')?.classList.add('open');
-        document.getElementById('drawerOverlay')?.classList.add('open');
+        showReportWorkspace();
       });
       document.getElementById('plannerFinishAndStageBtn')?.addEventListener('click', () => {
         document.getElementById('gardenPlannerModal')?.close();
-        document.getElementById('stagingDrawer')?.classList.add('open');
-        document.getElementById('drawerOverlay')?.classList.add('open');
+        showReportWorkspace();
       });
       // Guided Planner Workflow Event Listeners
       const proceedToRecommendationsFromWizard = () => {
@@ -18421,6 +18191,9 @@
       const wizardView = document.getElementById('plannerSetupWizardView');
       const mainLayout = document.getElementById('plannerMainLayout');
 
+      const setup = wf.status === 'setup_areas';
+      document.getElementById('plannerRestartWizardBtn').setAttribute('aria-pressed', String(setup));
+      document.getElementById('plannerWizardProceedBtn').setAttribute('aria-pressed', String(!setup));
       // Update Header Badges
       const consultBadge = document.getElementById('plannerActiveConsultationName');
       if (consultBadge) {
@@ -18535,25 +18308,11 @@
       if (!profile) return;
 
       conditionsPane.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--border-subtle);padding-bottom:12px;flex-wrap:wrap;">
-          <div>
-            <h5 style="font-size:1.1rem;font-weight:800;margin:0;color:var(--text-main);">
-              Zone ${state.activePlannerAreaIdx + 1} Characteristics: ${escapeHtml(profile.name)}
-            </h5>
-            <p style="font-size:0.8rem;color:var(--text-muted);margin:2px 0 0 0;">
-              Specify light exposure, soil moisture, maintenance, and structural matrix layers for this zone.
-            </p>
-          </div>
-          <span class="badge" style="background:var(--primary-light);color:var(--primary);font-weight:800;font-size:0.75rem;border:1px solid var(--primary-border);">
-            Zone ${state.activePlannerAreaIdx + 1} of ${state.gardenAreas.length}
-          </span>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:16px;max-width:680px;">
+        <div class="condition-fields">
           <!-- Area Name -->
           <div class="form-group" style="margin-bottom:0;">
             <label for="wizardAreaNameInput" style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:4px;color:var(--text-main);">
-              Area Name / Zone Identifier
+              Area name
             </label>
             <input type="text" id="wizardAreaNameInput" value="${escapeHtml(profile.name)}" placeholder="e.g. Area 1: Front Porch & Walkway" style="font-size:0.88rem;min-height:38px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-main);width:100%;box-sizing:border-box;">
           </div>
@@ -18565,10 +18324,10 @@
               Sunlight Exposure
             </label>
             <div class="planner-chips-grid" id="wizardSunChips" role="group">
-              <button type="button" class="planner-chip ${profile.sunlight === 'Full Sun' ? 'active' : ''}" data-val="Full Sun">☀️ Full Sun (6+ hrs)</button>
-              <button type="button" class="planner-chip ${profile.sunlight === 'Part Sun / Part Shade' ? 'active' : ''}" data-val="Part Sun / Part Shade">⛅ Part Sun / Shade</button>
-              <button type="button" class="planner-chip ${profile.sunlight === 'Full Shade' ? 'active' : ''}" data-val="Full Shade">🌲 Full Shade (&lt;3 hrs)</button>
-              <button type="button" class="planner-chip ${profile.sunlight === 'Any' ? 'active' : ''}" data-val="Any">🔄 Any Sunlight</button>
+              <button type="button" class="planner-chip ${profile.sunlight === 'Full Sun' ? 'active' : ''}" data-val="Full Sun">Full Sun (6+ hrs)</button>
+              <button type="button" class="planner-chip ${profile.sunlight === 'Part Sun / Part Shade' ? 'active' : ''}" data-val="Part Sun / Part Shade">Part Sun / Shade</button>
+              <button type="button" class="planner-chip ${profile.sunlight === 'Full Shade' ? 'active' : ''}" data-val="Full Shade">Full Shade (&lt;3 hrs)</button>
+              <button type="button" class="planner-chip ${profile.sunlight === 'Any' ? 'active' : ''}" data-val="Any">Any Sunlight</button>
             </div>
           </div>
 
@@ -18579,14 +18338,17 @@
               Soil Moisture &amp; Drainage
             </label>
             <div class="planner-chips-grid" id="wizardMoistChips" role="group">
-              <button type="button" class="planner-chip ${profile.moisture === 'Dry' ? 'active' : ''}" data-val="Dry">🏜️ Dry (Xeric / Fast)</button>
-              <button type="button" class="planner-chip ${profile.moisture === 'Medium' ? 'active' : ''}" data-val="Medium">💧 Medium (Mesic / Avg)</button>
-              <button type="button" class="planner-chip ${profile.moisture === 'Wet' ? 'active' : ''}" data-val="Wet">🌊 Wet (Rain Garden / Moist)</button>
-              <button type="button" class="planner-chip ${profile.moisture === 'Any' ? 'active' : ''}" data-val="Any">🔄 Any Moisture</button>
+              <button type="button" class="planner-chip ${profile.moisture === 'Dry' ? 'active' : ''}" data-val="Dry">Dry (Xeric / Fast)</button>
+              <button type="button" class="planner-chip ${profile.moisture === 'Medium' ? 'active' : ''}" data-val="Medium">Medium (Mesic / Avg)</button>
+              <button type="button" class="planner-chip ${profile.moisture === 'Wet' ? 'active' : ''}" data-val="Wet">Wet (Rain Garden / Moist)</button>
+              <button type="button" class="planner-chip ${profile.moisture === 'Any' ? 'active' : ''}" data-val="Any">Any Moisture</button>
             </div>
           </div>
 
           <!-- Soil Texture -->
+          <details class="more-conditions">
+            <summary>Soil, maintenance, flowers &amp; planting layers</summary>
+            <div class="condition-fields">
           <div>
             <label for="wizardSoilTextureSelect" style="font-size:0.82rem;font-weight:700;margin-bottom:6px;display:block;color:var(--text-main);">
               <i data-lucide="layers" style="width:13px;height:13px;color:#b45309;vertical-align:-1px;"></i>
@@ -18608,9 +18370,9 @@
               Maintenance Level Desired
             </label>
             <div class="planner-chips-grid" id="wizardMaintChips" role="group">
-              <button type="button" class="planner-chip ${profile.maintenance === 'Low' ? 'active' : ''}" data-val="Low">🟢 Low (Tough &amp; Self-reliant)</button>
-              <button type="button" class="planner-chip ${profile.maintenance === 'Medium' ? 'active' : ''}" data-val="Medium">🟡 Medium (Occasional care)</button>
-              <button type="button" class="planner-chip ${profile.maintenance === 'Any' ? 'active' : ''}" data-val="Any">🔄 Any Maintenance</button>
+              <button type="button" class="planner-chip ${profile.maintenance === 'Low' ? 'active' : ''}" data-val="Low">Low (Tough &amp; Self-reliant)</button>
+              <button type="button" class="planner-chip ${profile.maintenance === 'Medium' ? 'active' : ''}" data-val="Medium">Medium (Occasional care)</button>
+              <button type="button" class="planner-chip ${profile.maintenance === 'Any' ? 'active' : ''}" data-val="Any">Any Maintenance</button>
             </div>
           </div>
 
@@ -18666,10 +18428,12 @@
             </div>
           </div>
 
+            </div>
+          </details>
           <!-- Area Notes -->
           <div class="form-group" style="margin-bottom:0;">
             <label for="wizardAreaNotesInput" style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:4px;color:var(--text-main);">
-              Area Notes &amp; Ecological Strategy
+              Notes for this area
             </label>
             <textarea id="wizardAreaNotesInput" rows="2" placeholder="e.g. Near street, receives roof runoff, needs winter interest..." style="font-size:0.85rem;min-height:48px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-main);line-height:1.4;width:100%;box-sizing:border-box;">${escapeHtml(profile.notes || '')}</textarea>
           </div>
@@ -18821,7 +18585,7 @@
       bodyEl.innerHTML = `
         <div class="form-group" style="margin-bottom:0;">
           <label for="modalAreaNameInput" style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:4px;color:var(--text-main);">
-            Area Name / Zone Identifier
+            Area name
           </label>
           <input type="text" id="modalAreaNameInput" value="${escapeHtml(prof.name || targetAreaName)}" placeholder="e.g. Area 1: Front Porch & Walkway" style="font-size:0.88rem;min-height:38px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-base);color:var(--text-main);width:100%;box-sizing:border-box;">
         </div>
@@ -18930,7 +18694,7 @@
 
         <div class="form-group" style="margin-bottom:0;">
           <label for="modalAreaNotesInput" style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:4px;color:var(--text-main);">
-            Area Notes &amp; Ecological Strategy
+            Notes for this area
           </label>
           <textarea id="modalAreaNotesInput" rows="2" placeholder="e.g. Near street, receives roof runoff, needs winter interest..." style="font-size:0.85rem;min-height:48px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-base);color:var(--text-main);line-height:1.4;width:100%;box-sizing:border-box;">${escapeHtml(draftNotes)}</textarea>
         </div>
@@ -19109,11 +18873,6 @@
       const wf = getPlannerWorkflowState();
       countEl.textContent = state.gardenAreas.length;
       roster.innerHTML = '';
-
-      const restartBtn = document.getElementById('plannerRestartWizardBtn');
-      if (restartBtn) {
-        restartBtn.style.display = wf.status === 'completed' ? 'inline-block' : 'none';
-      }
 
       state.gardenAreas.forEach((areaName, idx) => {
         const prof = state.gardenAreaProfiles.find(p => p.name === areaName) || {};
@@ -19927,8 +19686,7 @@
 
           footerEl.querySelector('#plannerFinishAndStageBtn')?.addEventListener('click', () => {
             document.getElementById('gardenPlannerModal')?.close();
-            document.getElementById('stagingDrawer')?.classList.add('open');
-            document.getElementById('drawerOverlay')?.classList.add('open');
+            showReportWorkspace();
           });
         }
       }
